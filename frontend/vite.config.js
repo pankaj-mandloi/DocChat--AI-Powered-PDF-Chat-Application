@@ -7,24 +7,4 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  server: {
-    proxy: {
-      '/api': {
-        target: 'http://localhost:5000',
-        changeOrigin: true,
-      }
-    }
-  },
-  build: {
-    rollupOptions: {
-      output: {
-        assetFileNames: (assetInfo) => {
-          if (assetInfo.name === '_redirects') {
-            return '_redirects'
-          }
-          return 'assets/[name]-[hash][extname]'
-        }
-      }
-    }
-  }
 })

@@ -22,9 +22,15 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      window.location.href = "/login";
+      // ✅ Sirf tab redirect karo jab user login page pe nahi hai
+      const isLoginPage = window.location.pathname === "/login";
+      const isLoginRequest = error.config?.url?.includes("/login");
+      
+      if (!isLoginPage && !isLoginRequest) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        window.location.href = "/login";
+      }
     }
     return Promise.reject(error);
   }
